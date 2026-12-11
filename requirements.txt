@@ -1,0 +1,2 @@
+# Local tooling only. The Databricks notebooks use the runtime's built-in libraries.
+requests>=2.31
