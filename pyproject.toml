@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Make `import energidata` work in tests without installing the package.
+pythonpath = ["src"]
+testpaths = ["tests"]

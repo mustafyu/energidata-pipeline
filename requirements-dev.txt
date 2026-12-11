@@ -1,0 +1,4 @@
+# Local development and tests. Running pyspark locally needs Java 17 or newer.
+-r requirements.txt
+pyspark>=3.5,<5
+pytest>=8
