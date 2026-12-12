@@ -50,8 +50,11 @@ def _try_double(col_name: str) -> Column:
 
 
 def _raw_record(columns: list[str]) -> Column:
-    """The original bronze values as a JSON string, so quarantined rows can be inspected as received."""
-    return F.to_json(F.struct(*columns))
+    """The original bronze values as a JSON string, so quarantined rows can be inspected as received.
+
+    NULL fields are kept (as JSON null), because a missing value is often the reason for quarantine.
+    """
+    return F.to_json(F.struct(*columns), {"ignoreNullFields": "false"})
 
 
 def standardise_prices(bronze: DataFrame) -> DataFrame:
