@@ -1,0 +1,32 @@
+# Lakeflow Job that runs the pipeline: bronze -> silver -> gold.
+#
+# Exported from the Databricks Jobs UI ("View as code" -> YAML) after a successful run.
+# Kept here as a record of the job setup. To recreate it, create the job in the UI with
+# these three tasks, or use this file as a starting point for a Databricks Asset Bundle.
+#
+# <your-user> stands for your Databricks user folder (your login email); replace it
+# with your own. The notebooks run on serverless compute, the only option in Free Edition.
+resources:
+  jobs:
+    energidata_pipeline:
+      name: energidata_pipeline
+      tasks:
+        - task_key: bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-user>/energidata-pipeline/notebooks/01_bronze
+            source: WORKSPACE
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-user>/energidata-pipeline/notebooks/02_silver
+            source: WORKSPACE
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          notebook_task:
+            notebook_path: /Workspace/Users/<your-user>/energidata-pipeline/notebooks/03_gold
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
