@@ -1,4 +1,5 @@
 [tool.pytest.ini_options]
-# Make `import energidata` work in tests without installing the package.
-pythonpath = ["src"]
+# Make `import energidata` (src/) and the test helpers (tests/builders.py) importable
+# without installing anything.
+pythonpath = ["src", "tests"]
 testpaths = ["tests"]
